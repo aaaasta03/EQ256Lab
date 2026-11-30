@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
 
         TextView title = text("EQ256 Lab", 30, 0xFFF2F6FC, true);
         page.addView(title);
-        TextView subtitle = text("Wavelet-style session equalizer · prototype 0.1", 13, 0xFF9AAABD, false);
+        TextView subtitle = text("Wavelet-style session equalizer · profile editor 0.2", 13, 0xFF9AAABD, false);
         page.addView(subtitle, margin(0, 2, 0, 16));
 
         backendStatus = cardText(page, "NATIVE DSP TEST", "Not tested yet");
@@ -83,6 +83,12 @@ public class MainActivity extends Activity {
         });
         TextView nlsNote = text("This access can list active media-controller apps for diagnostics. It does not itself reveal their audio-session IDs or apply EQ.", 12, 0xFFAAB7C7, false);
         page.addView(nlsNote, margin(0, 5, 0, 12));
+
+        addSection(page, "1024-POINT PROFILE EDITOR");
+        TextView editorNote = text("Create a high-resolution response curve and export it as Wavelet's fixed 127-frequency GraphicEQ profile. These 1024 points are editor samples, not 1024 live DSP filters.", 12, 0xFFB8C4D2, false);
+        page.addView(editorNote, margin(0, 0, 0, 4));
+        addButton(page, "Open 1024-point EQ editor", v ->
+                startActivity(new Intent(this, ProfileEditorActivity.class)));
 
         addSection(page, "256-BAND GRAPHIC EQUALIZER");
         TextView eqNote = text("256 logarithmic crossover bands · 20 Hz–20 kHz · ±12 dB · stereo stage", 12, 0xFFB8C4D2, false);
